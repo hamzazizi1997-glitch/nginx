@@ -2,6 +2,7 @@ kind: Service
 apiVersion: v1
 metadata:
   name: nginxhello
+  namespace: nginx  # <--- Make sure this matches!
   labels:
     app: nginxhello
 spec:
@@ -21,7 +22,7 @@ metadata:
     nginx.ingress.kubernetes.io/upstream-hash-by-subset: "true"
     nginx.ingress.kubernetes.io/upstream-hash-by-subset-size: "3"
   name: nginxhello-ingress
-  namespace: default
+  namespace: nginx  # <--- Change from 'default' to 'nginx'
 spec:
   ingressClassName: nginx
   rules:
